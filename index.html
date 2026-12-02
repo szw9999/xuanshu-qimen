@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11100f">
+  <meta name="description" content="时家奇门转盘排盘，九宫神星门仪与分类断事参考。纯本地运行，不上传数据。">
+  <title>玄枢 · 奇门遁甲排盘断事</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><span></span><span></span><span></span></div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="玄枢奇门首页">
+      <span class="seal" aria-hidden="true">玄<br>枢</span>
+      <span><strong>玄枢</strong><small>XUANSHU · QIMEN</small></span>
+    </a>
+    <div class="header-note"><span>时家奇门</span><i></i><span>转盘拆补</span><i></i><span>本地排盘</span></div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">观时 · 定位 · 察势</p>
+        <h1 id="page-title">一局九宫，<br><em>观万事之机。</em></h1>
+        <p class="hero-intro">以问事时刻起局，排天盘、地盘、九星、八门、八神，结合用神落宫与生克关系，整理一份清晰的断事参考。</p>
+      </div>
+      <div class="hero-orbit" aria-hidden="true">
+        <div class="orbit-ring"><b>坎</b><b>坤</b><b>震</b><b>巽</b><b>乾</b><b>兑</b><b>艮</b><b>离</b></div>
+        <span>奇<br>门</span>
+      </div>
+    </section>
+
+    <section class="consult-panel" aria-labelledby="consult-title">
+      <div class="section-index">壹 / 起局</div>
+      <form id="chart-form">
+        <div class="form-heading">
+          <div><p class="kicker">问事起局</p><h2 id="consult-title">此刻，你想问什么？</h2></div>
+          <button type="button" class="text-button" id="now-button">回到此时此刻</button>
+        </div>
+        <div class="form-grid">
+          <label class="field"><span>起局时间 <small>东八区 · 23 时换日</small></span><input id="datetime" type="datetime-local" required min="1900-01-01T00:00" max="2100-12-31T23:59"></label>
+          <label class="field"><span>问事类别</span><select id="topic"><option value="general">综合问事</option><option value="career">事业工作</option><option value="wealth">求财经营</option><option value="love">感情婚姻</option><option value="health">疾病健康</option><option value="exam">考试文书</option><option value="travel">出行远行</option><option value="lost">失物寻找</option></select></label>
+          <label class="field question-field"><span>具体问题 <small>选填，越具体越好</small></span><textarea id="question" rows="2" maxlength="120" placeholder="例如：这次合作是否适合继续推进？"></textarea></label>
+          <button class="primary-button" type="submit"><span>排盘断事</span><i aria-hidden="true">→</i></button>
+        </div>
+        <p id="form-error" class="form-error" role="alert"></p>
+      </form>
+    </section>
+
+    <div id="result" class="result" aria-live="polite">
+      <section class="chart-section" aria-labelledby="chart-title">
+        <div class="result-heading">
+          <div><p class="kicker">贰 / 排盘</p><h2 id="chart-title">九宫局势</h2></div>
+          <div class="chart-actions"><button id="copy-button" class="ghost-button" type="button">复制断语</button><button id="save-button" class="ghost-button" type="button">保存此局</button><button id="print-button" class="ghost-button" type="button">打印</button></div>
+        </div>
+        <div id="chart-meta" class="chart-meta"></div>
+        <div class="board-wrap">
+          <div class="bagua-labels" aria-hidden="true"><span>巽 · 东南</span><span>离 · 正南</span><span>坤 · 西南</span></div>
+          <div id="palace-grid" class="palace-grid" aria-label="奇门遁甲九宫盘"></div>
+          <p class="board-legend"><span><i class="dot heaven"></i>天盘干</span><span><i class="dot earth"></i>地盘干</span><span>神 / 星 / 门同宫参看</span><span>空亡与门迫等标记仅作取象提示</span></p>
+        </div>
+      </section>
+
+      <aside class="reading-section" aria-labelledby="reading-title">
+        <p class="kicker">叁 / 断事参考</p>
+        <h2 id="reading-title">用神与趋势</h2>
+        <div id="tendency" class="tendency"></div>
+        <p id="question-echo" class="question-echo"></p>
+        <div id="relation" class="relation"></div>
+        <div id="entity-list" class="entity-list"></div>
+        <div class="notes-block"><h3>合参要点</h3><ul id="global-notes"></ul></div>
+        <div class="advice-block"><span>行事建议</span><p id="advice"></p></div>
+      </aside>
+    </div>
+
+    <details class="history-panel" id="history-panel">
+      <summary><span>本机留档</span><small id="history-count">0 条记录 · 仅保存在当前浏览器</small></summary>
+      <div id="history-list" class="history-list"></div>
+    </details>
+  </main>
+
+  <footer>
+    <span class="footer-mark">玄枢</span>
+    <p>术数以观象，行事在人为。本工具供传统术数文化学习与娱乐参考，不构成医疗、法律、投资等专业意见，也不应作为重大决策的唯一依据。</p>
+    <small>数据不上传 · 无需联网 · 节气按太阳视黄经计算</small>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="qimen-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
